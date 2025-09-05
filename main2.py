@@ -38,6 +38,13 @@ class ReservationTicket:
         """
         return content
 
+    @property
+    def the_customer_name(self):
+        name = self.customer_name.strip()
+        name = name.title()
+        return name
+
+
 hotel1 = Hotel(hotel_id="188")
 hotel2 = Hotel(hotel_id="134")
 
@@ -53,3 +60,7 @@ print(Hotel.watermark)
 
 print(Hotel.get_hotel_count(data=df))
 print(hotel1.get_hotel_count(data=df))
+
+ticket = ReservationTicket(customer_name="john smith ", hotel_object=hotel1)
+print(ticket.the_customer_name)
+print(ticket.generate())
