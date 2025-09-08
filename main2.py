@@ -1,4 +1,5 @@
 import pandas
+from abc import ABC, abstractmethod
 
 df = pandas.read_csv("hotels.csv", dtype={"id": str})
 
@@ -34,8 +35,13 @@ class Hotel:
         total = self.price + other.price
         return total
 
+class Ticket(ABC):
 
-class ReservationTicket:
+    @abstractmethod
+    def generate(self):
+        pass
+
+class ReservationTicket(Ticket):
     def __init__(self, customer_name, hotel_object):
         self.customer_name = customer_name
         self.hotel = hotel_object
@@ -58,5 +64,13 @@ class ReservationTicket:
     @staticmethod
     def convert(amount):
         return amount * 1.2
+
+class DigitalTicket(Ticket):
+    def generate(self):
+        return "Hello, this is your digital ticket"
+
+    def download(self):
+        pass
+
 
 
