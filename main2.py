@@ -24,6 +24,17 @@ class Hotel:
     def get_hotel_count(cls, data):
         return len(data)
 
+    def __eq__(self, other):
+        if self.hotel_id == other.hotel_id:
+            return True
+        else:
+            return False
+
+    def __add__(self, other):
+        total = self.price + other.price
+        return total
+
+
 class ReservationTicket:
     def __init__(self, customer_name, hotel_object):
         self.customer_name = customer_name
@@ -49,26 +60,3 @@ class ReservationTicket:
         return amount * 1.2
 
 
-
-hotel1 = Hotel(hotel_id="188")
-hotel2 = Hotel(hotel_id="134")
-
-print(hotel1.available())
-
-print(hotel1.name)
-print(hotel2.name)
-
-print(hotel1.watermark)
-print(hotel2.watermark)
-
-print(Hotel.watermark)
-
-print(Hotel.get_hotel_count(data=df))
-print(hotel1.get_hotel_count(data=df))
-
-ticket = ReservationTicket(customer_name="john smith ", hotel_object=hotel1)
-print(ticket.the_customer_name)
-print(ticket.generate())
-
-converted = ReservationTicket.convert(10)
-print(converted)
